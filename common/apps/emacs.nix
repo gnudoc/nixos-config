@@ -13,6 +13,9 @@
     pkgs.nixfmt # formatter called by nixd
     pkgs.nerd-fonts.symbols-only # font for nerd-icons
     pkgs.curl # elfeed-use-curl
+    pkgs.vscode-langservers-extracted # html, css, json
+    pkgs.typescript-language-server # js
+    pkgs.html-tidy
   ];
 
   programs.emacs = {
@@ -50,6 +53,7 @@
       epkgs.ob-nix # second exception
       # --- Languages, Dev Tools ---
       epkgs.nix-mode
+      epkgs.simple-httpd
       # --- Project, Git ---
       epkgs.magit
       epkgs.forge
