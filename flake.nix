@@ -5,12 +5,12 @@
     # Rolling release. To move to a stable release, change this to nixos-YY.MM
     # and home-manager below to the matching release-YY.MM (the two must always
     # change together), then run `nix flake update`.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # `follows` makes each input build against the above nixpkgs instead of
     # locking its own separate version
     home-manager = {
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
