@@ -25,19 +25,10 @@
       };
     };
 
-    profiles.default = {
-      id = 0;
-      isDefault = true;
-      settings = {
-        # dark-theme & hardware acceleration preferences
-        "widget.dmabuf.force-enabled" = true;
-        "media.ffmpeg.vaapi.enabled" = true;
-        "browser.startup.page" = 3; # Restore previous session
-        "browser.aboutConfig.showWarning" = false;
-      };
+    profiles.default.settings = {
+      # startup & hardware acceleration preferences
+      "browser.startup.page" = 3; # Restore previous session
+      "browser.aboutConfig.showWarning" = false;
     };
   };
-
-  # Ensure native Wayland rendering
-  home.sessionVariables.MOZ_ENABLE_WAYLAND = "1";
 }
