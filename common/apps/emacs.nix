@@ -15,7 +15,7 @@
     pkgs.curl # elfeed-use-curl
     pkgs.vscode-langservers-extracted # html, css, json
     pkgs.typescript-language-server # js
-    pkgs.html-tidy
+    pkgs.html-tidy # flymake checker for html
   ];
 
   programs.emacs = {
