@@ -18,6 +18,12 @@
   };
   hardware.bluetooth.enable = true;
 
+  # DMS and Plasma both want to use power-profiles-daemon rather than TLP, so
+  # we should explicitly turn it on rather than having it be an unpredictable
+  # side effect. The laptop module in nixos-hardware won't turn TLP on if PPD
+  # is on.
+  services.power-profiles-daemon.enable = true;
+
   security.rtkit.enable = true; # lets pipewire ask for realtime scheduling
   services.pipewire = {
     enable = true;
