@@ -12,6 +12,17 @@
     systemd.target = "sway-session.target";
   };
 
+  # Dux settings are in .config/dms/settings.json which we've left mutable
+  # It also reads /etc/dms/cli-policy.json, which we'll declare.
+  environment.etc."dms/cli-policy.json".text = builtins.toJSON {
+    policy_version = 1;
+    lock_settings = {
+      lockBeforeSuspend = true;
+      acLockTimeout = 600; # seconds
+      batteryLockTimeout = 600;
+    };
+  };
+
   # battery level and charging state, for Dux's battery widget.
   services.upower.enable = true;
 }
