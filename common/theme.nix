@@ -21,5 +21,10 @@
     br-white = "c0caf5";
     dim0 = "ff9e64";
     dim1 = "db4b4b";
+    # for Dux and Plasma
+    bg-hl = "292e42";
+    gutter = "3b4261";
+    comment = "565f89";
+    blue0 = "3d59a1";
   };
 }
