@@ -11,8 +11,6 @@ let
   inherit (osConfig.services.xserver) xkb;
   # mod, notify, menu are so we don't have to use config = rec {...}
   mod = "Mod4";
-  lock = "${lib.getExe pkgs.swaylock} -f -c ${c.bg}";
-  swaymsg = lib.getExe' pkgs.sway "swaymsg";
   notify = lib.getExe pkgs.libnotify;
   menu = ''rofi -show combi -modes combi -combi-modes "window,drun,ssh"'';
 
@@ -23,7 +21,6 @@ let
 in
 {
   home.packages = [
-    pkgs.swaylock
     pkgs.grim
     pkgs.slurp
     pkgs.wl-clipboard
@@ -33,22 +30,6 @@ in
   # replacing my handwritten polkit-gnome-authentication-agent-1 service
   services.polkit-gnome.enable = true;
   systemd.user.services.polkit-gnome.Service.Restart = "on-failure";
-
-  services.swayidle = {
-    enable = true;
-    events.before-sleep = lock;
-    timeouts = [
-      {
-        timeout = 600;
-        command = lock;
-      }
-      {
-        timeout = 630;
-        command = "${swaymsg} 'output * power off'";
-        resumeCommand = "${swaymsg} 'output * power on'";
-      }
-    ];
-  };
 
   wayland.windowManager.sway = {
     enable = true;
@@ -131,7 +112,7 @@ in
       };
       # mkOptionDefault: *add to* (don't replace) home-manager's default bindings
       keybindings = lib.mkOptionDefault {
-        "${mod}+Escape" = "exec ${lock}";
+        "${mod}+Escape" = "exec dms ipc call lock lock";
         "${mod}+b" = "exec chromium";
         "${mod}+r" = "exec ${menu}";
         "${mod}+q" = "kill";
