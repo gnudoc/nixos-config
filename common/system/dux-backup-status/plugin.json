@@ -1,0 +1,12 @@
+{
+    "id": "backupStatus",
+    "name": "Backup status",
+    "description": "Age of the last successful backup of the home directory",
+    "version": "1.0.0",
+    "author": "nixos-config",
+    "type": "widget",
+    "capabilities": ["dankbar-widget", "monitoring"],
+    "component": "./BackupStatus.qml",
+    "icon": "backup",
+    "permissions": ["process"]
+}
