@@ -7,6 +7,10 @@
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
+    # this empty list prevents the tools from sway's example config (ie
+    # brightnessctl, grim, pulseaudio, swayidle, swaylock, wmenu) being
+    # installed.
+    extraPackages = [ ];
   };
 
   # Also used by the tty (console.useXkbConfig in core.nix) and by sway
