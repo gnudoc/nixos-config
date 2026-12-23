@@ -25,7 +25,7 @@ let
   '';
   # Print age of last successful backup as JSON, for a status bar widget:
   # { text, tooltip, class }, where class is good, warning or critical.
-  backupStatus = {
+  backupStatus = pkgs.writeShellApplication {
     name = "backup-status";
     runtimeInputs = [ pkgs.coreutils ];
     text = ''
