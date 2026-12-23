@@ -102,11 +102,8 @@ in
         "${mod}+Tab" = "layout tabbed";
         "${mod}+Shift+Tab" = "layout toggle split";
         "${mod}+Return" = "exec emacs-term";
-        "${mod}+d" = "exec emacs-dired";
-        "${mod}+g" = "exec emacs-magit";
-        "${mod}+e" = "exec emacs-scratch";
+        "${mod}+e" = ''mode "emacs"'';
         "${mod}+s" = "exec dms ipc call powermenu toggle";
-        "${mod}+Shift+e" = "exec emacs-restart";
 
         "XF86AudioRaiseVolume" =
           "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
@@ -118,6 +115,19 @@ in
         "XF86MonBrightnessDown" = "exec brightnessctl s 5%-";
         "Print" = ''exec grim -g "$(slurp -d)"'';
         "Shift+Print" = ''exec grim -g "$(slurp)" - | tee "$HOME/$(date +'%s_grim.png')" | wl-copy'';
+      };
+      # Super+e is a prefix key.
+      # mode default makes the mode only last for 1 character
+      modes = lib.mkOptionDefault {
+        emacs = {
+          e = "exec emacs-scratch, mode default";
+          d = "exec emacs-dired, mode default";
+          g = "exec emacs-magit, mode default";
+          t = "exec emacs-term, mode default";
+          r = "exec emacs-restart, mode default";
+          Escape = "mode default";
+          "Ctrl+g" = "mode default";
+        };
       };
     };
     extraConfig = ''
