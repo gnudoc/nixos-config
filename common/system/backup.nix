@@ -23,6 +23,33 @@ let
     __pycache__/
     .direnv/
   '';
+  # Print age of last successful backup as JSON, for a status bar widget:
+  # { text, tooltip, class }, where class is good, warning or critical.
+  backupStatus = {
+    name = "backup-status";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = ''
+      marker=${cfg.markerFile}
+      if [ ! -f "$marker" ]; then
+        echo '{"text": "Unknown", "tooltip": "No backup marker found", "class": "critical"}'
+        exit 0
+      fi
+      last=$(stat -c %Y "$marker")
+      hours=$(( ($(date +%s) - last) / 3600 ))
+      days=$(( hours / 24 ))
+      if [ "$hours" -lt 24 ]; then
+        class="good"
+        text="''${hours}h"
+      elif [ "$days" -lt 3 ]; then
+        class="warning"
+        text="''${days}d"
+      else
+        class="critical"
+        text="''${days}d!"
+      fi
+      echo "{\"text\": \"$text\", \"tooltip\": \"Last successful backup: $(date -d @"$last")\", \"class\": \"$class\"}"
+    '';
+  };
   backupScript = pkgs.writeShellApplication {
     name = "system-backup";
     runtimeInputs = [
@@ -84,8 +111,17 @@ in
       default = "/var/lib/${stateDir}/last-success";
       readOnly = true;
       description = ''
-        Touched after every successful run. The waybar module reads its age
-        (through osConfig) to show how old the last backup is.
+        Touched after every successful run. statusScript reads its age to
+        show how old the last backup is.
+      '';
+    };
+    statusScript = lib.mkOption {
+      type = lib.types.package;
+      default = backupStatus;
+      readOnly = true;
+      description = ''
+        A command printing the age of the last successful backup as JSON
+        for use in a status bar widget.
       '';
     };
   };
