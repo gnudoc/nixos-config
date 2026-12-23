@@ -33,7 +33,7 @@ in
           notify-send Emacs 'Daemon restarted successfuly'
         else
           notify-send -u critical Emacs 'Failed to restart daemon'
-        fir                                                                       
+        fi                                                          
       '';
     })
     pkgs.ripgrep # consult-ripgrep, project.el search
