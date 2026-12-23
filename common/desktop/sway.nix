@@ -58,7 +58,7 @@ in
     checkConfig = false;
     config = {
       modifier = mod;
-      bars = [ ]; # disable sway's bar, allowing for waybar from waybar.nix
+      bars = [ ]; # disable sway's bar, allow dux to draw the bar
       fonts = {
         names = [ "Noto Sans" ];
         size = 10.0;
@@ -138,7 +138,6 @@ in
         "${mod}+m" = "exit";
         "${mod}+Tab" = "layout tabbed";
         "${mod}+Shift+Tab" = "layout toggle split";
-        "${mod}+w" = "exec pkill waybar";
         "${mod}+Return" = "exec ${terminal}";
         "${mod}+d" = "exec ${emacsFrame "dired" "(call-interactively 'dired)"}";
         "${mod}+g" = "exec ${emacsFrame "magit" "(magit-status)"}";
