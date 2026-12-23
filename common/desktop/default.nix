@@ -5,6 +5,5 @@
     ./gtk.nix
     ./rofi.nix
     ./sway.nix
-    ./wpaperd.nix
   ];
 }
