@@ -9,10 +9,9 @@ let
   theme = import ../theme.nix;
   c = theme.colors;
   inherit (osConfig.services.xserver) xkb;
-  # mod, notify, menu are so we don't have to use config = rec {...}
+  # mod and notify are so we don't have to use config = rec {...}
   mod = "Mod4";
   notify = lib.getExe pkgs.libnotify;
-  menu = ''rofi -show combi -modes combi -combi-modes "window,drun,ssh"'';
 
   # A new Emacs frame, named `name` so that sway rules can match it, showing
   # the result of evaluating `elisp`. -a "" starts the daemon if it isn't up.
@@ -84,12 +83,6 @@ in
             };
           }
           {
-            command = "opacity 1.0";
-            criteria = {
-              app_id = "rofi";
-            };
-          }
-          {
             command = "opacity 0.99";
             criteria = {
               app_id = "chromium";
@@ -114,7 +107,7 @@ in
       keybindings = lib.mkOptionDefault {
         "${mod}+Escape" = "exec dms ipc call lock lock";
         "${mod}+b" = "exec chromium";
-        "${mod}+r" = "exec ${menu}";
+        "${mod}+r" = "exec dms ipc call spotlight toggle";
         "${mod}+q" = "kill";
         "${mod}+m" = "exit";
         "${mod}+Tab" = "layout tabbed";
@@ -123,7 +116,7 @@ in
         "${mod}+d" = "exec ${emacsFrame "dired" "(call-interactively 'dired)"}";
         "${mod}+g" = "exec ${emacsFrame "magit" "(magit-status)"}";
         "${mod}+e" = "exec ${emacsFrame "emacs" "(scratch-buffer)"}";
-        "${mod}+s" = "exec rofi -show p -modes p:rofi-power-menu";
+        "${mod}+s" = "exec dms ipc call powermenu toggle";
         "${mod}+Shift+e" =
           "exec systemctl --user restart emacs.service && ${notify} 'Emacs' 'Daemon restarted successfully' || ${notify} -u critical 'Emacs' 'Failed to restart daemon'";
 
