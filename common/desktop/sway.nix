@@ -9,14 +9,8 @@ let
   theme = import ../theme.nix;
   c = theme.colors;
   inherit (osConfig.services.xserver) xkb;
-  # mod and notify are so we don't have to use config = rec {...}
+  # so we don't have to use config = rec {...}
   mod = "Mod4";
-  notify = lib.getExe pkgs.libnotify;
-
-  # A new Emacs frame, named `name` so that sway rules can match it, showing
-  # the result of evaluating `elisp`. -a "" starts the daemon if it isn't up.
-  emacsFrame = name: elisp: ''emacsclient -c -F '((name . "${name}"))' -e "${elisp}" -a ""'';
-  terminal = emacsFrame "ghostel-term" "(ghostel-new)";
 in
 {
   home.packages = [
@@ -107,13 +101,12 @@ in
         "${mod}+m" = "exit";
         "${mod}+Tab" = "layout tabbed";
         "${mod}+Shift+Tab" = "layout toggle split";
-        "${mod}+Return" = "exec ${terminal}";
-        "${mod}+d" = "exec ${emacsFrame "dired" "(call-interactively 'dired)"}";
-        "${mod}+g" = "exec ${emacsFrame "magit" "(magit-status)"}";
-        "${mod}+e" = "exec ${emacsFrame "emacs" "(scratch-buffer)"}";
+        "${mod}+Return" = "exec emacs-term";
+        "${mod}+d" = "exec emacs-dired";
+        "${mod}+g" = "exec emacs-magit";
+        "${mod}+e" = "exec emacs-scratch";
         "${mod}+s" = "exec dms ipc call powermenu toggle";
-        "${mod}+Shift+e" =
-          "exec systemctl --user restart emacs.service && ${notify} 'Emacs' 'Daemon restarted successfully' || ${notify} -u critical 'Emacs' 'Failed to restart daemon'";
+        "${mod}+Shift+e" = "exec emacs-restart";
 
         "XF86AudioRaiseVolume" =
           "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";

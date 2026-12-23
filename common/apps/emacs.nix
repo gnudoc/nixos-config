@@ -4,9 +4,38 @@
 #   ssh-agent (security/ssh.nix)
 
 { pkgs, config, ... }:
+let
+  emacsclient = "${config.programs.emacs.finalPackage}/bin/emacsclient";
 
+  # A command emacs-<name> that opens a new Emacs frame titled `frame`,
+  # so window rules can match it, showing the result of evaluating `elisp`.
+  # -a "" starts the daemon if not up.
+  emacsFrame =
+    name: frame: elisp:
+    pkgs.writeShellApplication {
+      name = "emacs-${name}";
+      text = ''
+        exec ${emacsclient} -c -F '((name . "${frame}"))' -e "${elisp}" -a ""
+      '';
+    };
+in
 {
   home.packages = [
+    (emacsFrame "term" "ghostel-term" "(ghostel-new)")
+    (emacsFrame "dired" "dired" "(call-interactively 'dired)")
+    (emacsFrame "magit" "magit" "(magit-status)")
+    (emacsFrame "scratch" "emacs" "(scratch-buffer)")
+    (pkgs.writeShellApplication {
+      name = "emacs-restart";
+      runtimeInputs = [ pkgs.libnotify ];
+      text = ''
+        if systemctl --user restart emacs.service; then
+          notify-send Emacs 'Daemon restarted successfuly'
+        else
+          notify-send -u critical Emacs 'Failed to restart daemon'
+        fir                                                                       
+      '';
+    })
     pkgs.ripgrep # consult-ripgrep, project.el search
     pkgs.fd # consult-fd
     pkgs.nixd # nix lang server
