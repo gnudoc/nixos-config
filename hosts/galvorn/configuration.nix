@@ -23,6 +23,7 @@ in
   system.stateVersion = "25.11"; # DON'T CHANGE THIS!
 
   my.backup.enable = true;
+  my.desktop.mango.enable = true;
 
   # hardware-configuration.nix recorded /boot as world-readable
   # which bootctl reports as a security hole because systemd-boot keeps its
