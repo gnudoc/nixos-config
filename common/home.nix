@@ -1,6 +1,6 @@
 # Root of Home Manager config - wired up in system/users.nix
 # NixOS options are visible to every HM module below as osConfig.*
-{ osConfig, ... }:
+{ osConfig, config, ... }:
 {
   imports = [
     ./apps
@@ -13,6 +13,11 @@
   # Home Manager's NixOS module. The state version follows the machine's.
   home.stateVersion = osConfig.system.stateVersion;
   home.sessionPath = [ "$HOME/.local/bin" ];
+
+  # Greetd uses /bin/sh, not zsh, so put hm-session-vars.sh into .profile
+  home.file.".profile".text = ''
+    . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
+  '';
 
   # chromium/electron apps - use wayland
   # home.sessionVariables reaches shells, and processes (inc compositors)
