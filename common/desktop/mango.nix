@@ -2,6 +2,7 @@
 # set up in common/system/mango.nix (along with dux). The keybinds are dux's
 # from dms/binds.conf along with the ones below.
 {
+  config,
   lib,
   osConfig,
   pkgs,
@@ -78,9 +79,27 @@ let
     cp ${pkgs.writeText "config.conf" configText} $out
     mango -c $out -p
   '';
+
+  # Add ghostel to Dux/mango stock keys
+  duxBinds = pkgs.runCommand "dux-mango-binds.conf" { } ''
+    substitute ${osConfig.programs.dux-shell.package.src}/core/internal/config/embedded/mango-binds.conf $out \
+      --replace-fail '{{TERMINAL_COMMAND}}' emacs-term
+  '';
 in
 {
   config = lib.mkIf osConfig.my.desktop.mango.enable {
     xdg.configFile."mango/config.conf".source = mangoConfig;
+
+    # Dux rewrites dms/binds.conf, so HM can't keep it as a store item. So,
+    # copy the stock binds into place once, when the file doesn't yet exist.
+    # after that Dux gets to have it.
+    # To return to dux's defaults, rm ~/.config/mango/dms/binds.conf and switch
+    home.activation.seedDuxMangoBinds = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      binds="${config.xdg.configHome}/mango/dms/binds.conf"
+      if [ ! -e "$binds" ]; then
+        run mkdir -p "$(dirname "$binds")"
+        run install -m 644 ${duxBinds} "$binds"
+      fi
+    '';
   };
 }
