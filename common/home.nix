@@ -14,8 +14,13 @@
   home.stateVersion = osConfig.system.stateVersion;
   home.sessionPath = [ "$HOME/.local/bin" ];
 
-  # chromium/electron apps - use  wayland
+  # chromium/electron apps - use wayland
+  # home.sessionVariables reaches shells, and processes (inc compositors)
+  # started from shells.
+  # systemd.user.sessionVariables reaches programs started by systemd user units
+  # including dux and anything it launches.
   home.sessionVariables.NIXOS_OZONE_WL = "1";
+  systemd.user.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # for gdb in emacs to work with libstdc++ pretty-printers from the nix store
   home.file.".gdbinit".text = ''
