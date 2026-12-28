@@ -12,5 +12,7 @@
     programs.mango.enable = true;
     # systemd unit file:
     systemd.packages = [ config.programs.mango.package ];
+    # Make Dux "wantedBy" mango session
+    systemd.user.services.dms.wantedBy = [ "mango-session.target" ];
   };
 }

@@ -1,6 +1,6 @@
 # Dux shell: bar, launcher, notifier, lock/idle timeout, wallpaper, polkit
 # agent, volume & brightness, all in one process.
-# Runs in sway (and later mango, but not in plasma).
+# Runs in sway and mango (but not in plasma).
 # Per-user files in common/desktop/dux.nix, everything else set imperatively
 # in Dux's own settings app, and saved in ~/.config/dms
 {
