@@ -10,6 +10,7 @@
     ./core.nix
     ./desktop.nix
     ./dux.nix # does lots of system things, not just GUI, so belongs here
+    ./login.nix
     ./mango.nix
     ./networking.nix
     ./nix.nix
