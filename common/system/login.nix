@@ -12,9 +12,14 @@ let
   sessions = "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
 in
 {
+  # The kernel prints its messages on the tty in front, which at boot is
+  # the greeter's. Print only crit, alert and emerg there; the rest still
+  # reaches the journal (journalctl -k -p err).
+  boot.consoleLogLevel = 3;
+
   services.greetd = {
     enable = true;
-    # suppress the boot/kernel messages printing on the greeter
+    # Clear tty1 when greetd starts, and send its errors to the journal
     useTextGreeter = true;
     settings.default_session.command = lib.escapeShellArgs [
       (lib.getExe pkgs.tuigreet)
