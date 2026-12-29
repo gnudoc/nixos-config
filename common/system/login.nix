@@ -25,7 +25,17 @@ in
       "--sessions"
       sessions
       "--theme"
-      "border=magenta;text=cyan;prompt=green;time=red;action=red;button=yellow;container=black;input=red"
+      (lib.concatStringsSep ";" [
+        "border=cyan"
+        "title=lightcyan"
+        "text=gray"
+        "greet=white"
+        "time=gray"
+        "prompt=lightcyan"
+        "input=white"
+        "action=gray"
+        "button=lightyellow"
+      ])
     ];
   };
 }
