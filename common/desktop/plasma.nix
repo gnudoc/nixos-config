@@ -2,7 +2,7 @@
 
 # Plasma writes its settings in ~/.config files, but if the files are rewritten,
 # HM panics rather than overwriting with its version - unless we force it.
-{osConfig, lib, ...}:
+{ osConfig, lib, ... }:
 let
   inherit (osConfig.services.xserver) xkb;
 in
@@ -18,6 +18,13 @@ in
           Options = xkb.options;
           ResetOldOptions = true;
         };
+      };
+    };
+    # Plasma's kded6rc file overwrites the gtk config files - prevent
+    xdg.configFile."kded6rc" = {
+      force = true;
+      text = lib.generators.toINI { } {
+        Module-gtkconfig.autoload = false;
       };
     };
   };
