@@ -4,34 +4,40 @@ This repo contains a unified, declarative system config using [NixOS](https://ni
 
 ## Hosts
 Currently, this flake provisions two machines:
-* **`sure`**: Intel/Nvidia hybrid laptop configured with PRIME offloading
+* **`sure`**: Intel/Nvidia hybrid laptop configured with PRIME offloading (getting deprecated; I've not enabled mango and plasma on it)
 * **`galvorn`**: StarLabs Starfighter laptop
 
 ## Tech Stack & Environment
 The environment is designed around a keyboard-driven Wayland workflow:
-* **Window Manager**: Sway
-* **Status Bar**: Waybar
-* **Terminal**: Foot
+* **Login**: greetd & tuigreet
+* **Sessions**: Sway on every host as a fallback. mango and plasma on hosts with `my.desktop.*.enable` (currently only galvorn, later also the desktop)
+* **Desktop shell**: Dux shell - bar, launcher, notifications, lock screen, idle, wallpaper, polkit agent
+* **Terminal**: Foot (as a fallback to emacs' ghostel)
 * **Editor**: Emacs (pgtk/Wayland) + Vim as a fallback + nano as a fallback to the fallback!
 * **Shell**: Zsh lightly customized with Starship and direnv
-* **Launcher**: Rofi
-* **Browsers**: Chromium
-* **Theming**: Tokyo Night colour palette
+* **Browsers**: Chromium & Firefox
+* **Theming**: Tokyo Night colour palette in sway, dux and kde. Mango uses its own colours for now but can easily be converted to tokyo night as well. tuigreet uses 16 colours only, so keep it simple.
 
 ## Repository Structure
 * `flake.nix`: the inputs, and one NixOS system per directory under `hosts/`
 * `hosts/<name>`: what is specific to one machine: hardware, state version, per-host services
-* `common/system/`: NixOS modules shared by every host (boot, networking, users, backup, Nix settings)
+* `common/system/`: NixOS modules shared by every host (boot, networking, users, backup, Nix settings, login, sessions and dux)
 * `common/home.nix`: root of the Home Manager config, which is the rest of `common/`:
   * `apps/`: Major user-space applications (Emacs, browsers, terminal)
   * `cli/`: Shell environments, git, and command-line utilities
-  * `desktop/`: Sway, Waybar, GTK settings, Rofi, mako (notifications), wpaperd
+  * `desktop/`: Sway and mango config, plasma and dux dotfiles, GTK settings
   * `security/`: GPG and SSH config
 * `secrets/`: Age-encrypted secrets (Wifi, eduroam, SSH, authinfo)
 
-Values that more than one module needs are declared as options rather than passed around as function arguments: `my.user` (`common/system/users.nix`) and `my.backup.*` (`common/system/backup.nix`). Home Manager modules read NixOS options through `osConfig`.
+Values that more than one module needs are declared as options rather than passed around as function arguments: `my.user` (`common/system/users.nix`), `my.backup.*` (`common/system/backup.nix`) and `my.desktop.{mango,plasma}.enable` (`common/system/mango.nix`, `common/system/plasma.nix`). Home Manager modules read NixOS options through `osConfig`.
 
 `nix fmt` formats the whole repo.
+
+## One-time settings on a new machine
+
+Dux and Plasma keep most settings in files they rewrite themselves (`~/.config/dms`, `~/.config/kdeglobals`...), which the backup covers but the repo ignores. So things to imperatively set once on a new machine:
+* Dux settings (Super+,): "Theme & Colors" > Custom > `~/.config/dms/themes/tokyoNightNix/theme.json`; Wallpaper > cycle `~/.local/share/wallpapers/`; Lock Screen > "Power off displays on lock"; Plugins > enable "Backup status" and add it to the bar
+* Plasma settings: Colors > "Tokyo Night (theme.nix)"; shortcuts for emacs frames (`emacs-term`, `emacs-dired`, `emacs-magit`, `emacs-scratch`)
 
 ## Secrets & Local Config
 
