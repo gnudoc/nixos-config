@@ -24,6 +24,7 @@ in
 
   my.backup.enable = true;
   my.desktop.mango.enable = true;
+  my.desktop.plasma.enable = true;
 
   # hardware-configuration.nix recorded /boot as world-readable
   # which bootctl reports as a security hole because systemd-boot keeps its

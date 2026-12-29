@@ -14,6 +14,7 @@
     ./mango.nix
     ./networking.nix
     ./nix.nix
+    ./plasma.nix
     ./printing.nix
     ./security.nix
     ./users.nix
