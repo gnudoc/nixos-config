@@ -25,7 +25,7 @@ in
       "--sessions"
       sessions
       "--theme"
-      "border=cyan;title=magenta;prompt=blue;time=cyan;button=magenta"
+      "border=magenta;text=cyan;prompt=green;time=red;action=red;button=yellow;container=black;input=red"
     ];
   };
 }
