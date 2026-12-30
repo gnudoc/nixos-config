@@ -91,8 +91,8 @@ let
       # therefore that directory, not the server's real root.
       echo "Syncing ${home} to ${cfg.host}...";
       rsync -a --partial --delete --info=stats1 --exclude-from="${excludes}" \
-        -e "ssh -l ${hostname}_backup -i ${config.age.secrets.laptop_backup_key.path} -o IdentitiesOnly=yes" \
-        -o BatchMode=yes "$archive" "${home}/" "${cfg.host}:/"
+        -e "ssh -l ${hostname}_backup -i ${config.age.secrets.laptop_backup_key.path} -o IdentitiesOnly=yes -o BatchMode=yes" \
+        "$archive" "${home}/" "${cfg.host}:/"
       touch ${cfg.markerFile}
     '';
   };
