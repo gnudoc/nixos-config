@@ -11,7 +11,7 @@ PluginComponent {
   id: root
 
   property string ageText: "…"
-  property string detailText: "a"
+  property string detailText: "checking..."
   property string backupClass: "critical"
 
   readonly property color classColor: {
@@ -70,7 +70,7 @@ PluginComponent {
     DIcon {
       name: "backup"
       size: root.iconSize
-      color: root.classColorr
+      color: root.classColor
     }
   }
 
