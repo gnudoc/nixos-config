@@ -92,7 +92,7 @@ let
       echo "Syncing ${home} to ${cfg.host}...";
       rsync -a --partial --delete --info=stats1 --exclude-from="${excludes}" \
         -e "ssh -l ${hostname}_backup -i ${config.age.secrets.laptop_backup_key.path} -o IdentitiesOnly=yes" \
-        "$archive" "${home}/" "${cfg.host}:/"
+        -o BatchMode=yes "$archive" "${home}/" "${cfg.host}:/"
       touch ${cfg.markerFile}
     '';
   };
@@ -104,7 +104,14 @@ in
     host = lib.mkOption {
       type = lib.types.str;
       default = "girion-tailscale";
-      description = "SSH alias for the backup machine.";
+      description = "Tailscale MagicDNS name for the backup machine.";
+    };
+    hostPublicKey = lib.mkOption {
+      # sets known_hosts for root as soon as a new machine is provisioned
+      # meaning no imperative barrier to backups
+      type = lib.types.str;
+      default = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHDLLBJ9n8t1vcv8HNQH+qBw/Kr6UCHGYkVkplxn3oBs";
+      description = "SSH host public key for the backup machine.";
     };
     markerFile = lib.mkOption {
       type = lib.types.path;
@@ -128,7 +135,7 @@ in
 
   config = lib.mkIf cfg.enable {
     age.secrets.laptop_backup_key.file = ../../secrets/${hostname}_backup_key.age;
-
+    programs.ssh.knownHosts.${cfg.host}.publicKey = cfg.hostPublicKey;
     systemd.services.system-backup = {
       description = "Back up ${home} to ${cfg.host}";
       serviceConfig = {
