@@ -4,7 +4,7 @@
   programs.chromium = {
     enable = true;
     extensions = [
-      { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # uBlock Origin
+      { id = "ddkjiahejlhfcafbddmgiahcphecmpfh"; } # uBlock Origin Lite
       { id = "ecabifbgmdmgdllomnfinbmaellmclnh"; } # Reader View
       { id = "eimadpbcbfnmbkopoojfekhnkhdbieeh"; } # Dark Reader
       { id = "eiaeiblijfjekdanodkjadfinkhbfgcd"; } # NordPass
