@@ -1,5 +1,10 @@
 # sure: Intel/Nvidia hybrid laptop, PRIME offloading
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -20,12 +25,17 @@
     "d /mnt/internal-ssd 0755 ${config.my.user} users -"
   ];
 
+  boot.kernelPackages = pkgs.linuxPackages;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = true;
+    powerManagement = {
+      enable = true;
+      finegrained = false;
+    };
+    branch = "legacy_580";
     open = false;
-    nvidiaSettings = true;
+    nvidiaSettings = false;
     prime = {
       offload = {
         enable = true;
@@ -36,3 +46,4 @@
     };
   };
 }
+  w
