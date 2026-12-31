@@ -30,10 +30,10 @@ in
       runtimeInputs = [ pkgs.libnotify ];
       text = ''
         if systemctl --user restart emacs.service; then
-          notify-send Emacs 'Daemon restarted successfuly'
+          notify-send Emacs 'Daemon restarted successfully'
         else
           notify-send -u critical Emacs 'Failed to restart daemon'
-        fi                                                          
+        fi
       '';
     })
     pkgs.ripgrep # consult-ripgrep, project.el search

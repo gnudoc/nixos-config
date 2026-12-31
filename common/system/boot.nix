@@ -19,7 +19,7 @@
   # already declares, so read the device from there instead of repeating a UUID.
   boot.resumeDevice = lib.mkIf (config.swapDevices != [ ]) (lib.head config.swapDevices).device;
 
-  # Closing the lid suspends; after 5min asleep the machine hibernates.
+  # Closing the lid suspends; after 10min asleep the machine hibernates.
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
   systemd.sleep.settings.Sleep.HibernateDelaySec = "10m";
 }

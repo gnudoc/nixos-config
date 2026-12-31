@@ -33,9 +33,9 @@ PluginComponent {
         root.detailText = status.tooltip;
         root.backupClass = status["class"];
       } catch (e) {
-      root.ageText = "?";
-      root.detailText = "backup-status failed (exit code " + exitCode + ")";
-      root.backupClass = "critical";
+        root.ageText = "?";
+        root.detailText = "backup-status failed (exit code " + exitCode + ")";
+        root.backupClass = "critical";
       }
     }, 0);
   }

@@ -3,7 +3,7 @@
 { config, lib, ... }:
 {
   # creates the my.desktop.mango.enable boolean option, with default false
-  options.my.desktop.mango.enable = lib.mkEnableOption "the mango ssession";
+  options.my.desktop.mango.enable = lib.mkEnableOption "the mango session";
 
   # mkIf is the right conditional to use
   # if..then..else would try to read the config while defining it.

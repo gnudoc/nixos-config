@@ -1,5 +1,5 @@
-# Everything every host has in common ot the NixOS level.
-# The Home Manager half of the configurationn starts at ../home.nix
+# Everything every host has in common at the NixOS level.
+# The Home Manager half of the configuration starts at ../home.nix
 { inputs, ... }:
 {
   imports = [

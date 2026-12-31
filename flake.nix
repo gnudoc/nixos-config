@@ -2,9 +2,7 @@
   description = "NixOS and Home Manager config for sure and galvorn";
 
   inputs = {
-    # Rolling release. To move to a stable release, change this to nixos-YY.MM
-    # and home-manager below to the matching release-YY.MM (the two must always
-    # change together), then run `nix flake update`.
+    # Stable release
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # `follows` makes each input build against the above nixpkgs instead of
