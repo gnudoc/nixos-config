@@ -52,7 +52,6 @@
         export EDITOR='emacsclient'
       else
         export EDITOR='emacsclient -c'
-        export SUDO_EDITOR='visudo-emacs'
       fi
       alias -g G="| grep"
       alias -g L="| less"
