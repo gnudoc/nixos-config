@@ -9,13 +9,13 @@ let
 
   # A command emacs-<name> that opens a new Emacs frame titled `frame`,
   # so window rules can match it, showing the result of evaluating `elisp`.
-  # -a "" starts the daemon if not up.
+  # -a "" starts the daemon if not up, but would not be managed by emacs-restart
   emacsFrame =
     name: frame: elisp:
     pkgs.writeShellApplication {
       name = "emacs-${name}";
       text = ''
-        exec ${emacsclient} -c -F '((name . "${frame}"))' -e "${elisp}" -a ""
+        exec ${emacsclient} -c -F '((name . "${frame}"))' -e "${elisp}"
       '';
     };
 in
